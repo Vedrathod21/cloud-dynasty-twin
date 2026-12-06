@@ -1,0 +1,71 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cloud Dynasty · Enterprise Operational Digital Twin</title>
+<style>
+:root{--cd-black:#030509;--cd-midnight:#080F1D;--cd-surface:#101827;--cd-ivory:#F4F3EF;--cd-muted:#929CAB;--cd-silver:#D9E0E8;--cd-platinum:#AAB7C8;--cd-gold:#C8A96B;--cd-blue:#315D91;--cd-violet:#6550A0;--cd-border:#252F3D;--cd-radius:14px;--cd-transition:400ms ease;--cd-shadow:0 20px 60px #00000055}
+*{box-sizing:border-box}body{margin:0;background:var(--cd-black);color:var(--cd-ivory);font-family:Manrope,Inter,"Segoe UI",system-ui,sans-serif;background-image:radial-gradient(1200px 500px at 70% -10%,#315D9122,transparent),radial-gradient(900px 400px at 0% 0%,#6550A01c,transparent);min-height:100vh}
+header{position:sticky;top:0;z-index:5;backdrop-filter:blur(14px);background:#080F1Dcc;border-bottom:1px solid var(--cd-border);padding:16px 40px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-family:"Cormorant Garamond","Crimson Text",Georgia,serif;font-size:22px;letter-spacing:.28em;color:var(--cd-silver);text-transform:uppercase}
+.logo b{color:var(--cd-gold);font-weight:500}.tag{font:11px "IBM Plex Mono","DejaVu Sans Mono",monospace;letter-spacing:.2em;color:var(--cd-muted);text-transform:uppercase}
+main{max-width:1440px;margin:0 auto;padding:40px}h1{font-family:"Cormorant Garamond","Crimson Text",Georgia,serif;font-weight:500;font-size:54px;margin:6px 0 4px;letter-spacing:-.01em}
+h1 i{color:var(--cd-gold)}.sub{color:var(--cd-muted);max-width:760px;line-height:1.6}
+.label{font:11px "IBM Plex Mono","DejaVu Sans Mono",monospace;letter-spacing:.22em;color:var(--cd-gold);text-transform:uppercase;margin:44px 0 14px;display:flex;gap:12px}.label span{color:var(--cd-muted)}
+.grid{display:grid;gap:16px}.g4{grid-template-columns:repeat(4,1fr)}.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}
+.card{background:linear-gradient(180deg,#101827ee,#0b1220ee);border:1px solid var(--cd-border);border-radius:var(--cd-radius);padding:20px;box-shadow:var(--cd-shadow);transition:transform var(--cd-transition),border-color var(--cd-transition)}.card:hover{border-color:#aab7c855}
+.kpi .n{font-family:"Cormorant Garamond","Crimson Text",Georgia,serif;font-size:44px;line-height:1.1}.kpi .t{font:10.5px "IBM Plex Mono","DejaVu Sans Mono",monospace;letter-spacing:.16em;color:var(--cd-muted);text-transform:uppercase}
+.kpi .d{font-size:13px;margin-top:6px;color:var(--cd-muted)}.bad{color:var(--cd-gold)}.good{color:#8fb4e3}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}.tab{background:transparent;color:var(--cd-platinum);border:1px solid var(--cd-border);border-radius:999px;padding:8px 16px;cursor:pointer;font:12px Manrope,Inter,sans-serif;transition:all var(--cd-transition)}
+.tab.on,.tab:hover{border-color:var(--cd-gold);color:var(--cd-ivory);box-shadow:0 0 24px #C8A96B22}
+svg text{font-family:Manrope,Inter,sans-serif;fill:var(--cd-platinum);font-size:10.5px}.ax{stroke:var(--cd-border)}.gl{stroke:#252F3D88}
+table{width:100%;border-collapse:collapse;font-size:13px}th{font:10.5px "IBM Plex Mono","DejaVu Sans Mono",monospace;letter-spacing:.14em;color:var(--cd-muted);text-align:left;text-transform:uppercase;padding:8px;border-bottom:1px solid var(--cd-border)}td{padding:9px 8px;border-bottom:1px solid #252F3D66;color:var(--cd-silver)}
+.rec{border-left:2px solid var(--cd-gold);padding-left:14px;margin-bottom:18px}.rec h4{margin:0 0 4px;font:500 19px "Cormorant Garamond","Crimson Text",Georgia,serif;color:var(--cd-ivory)}.rec p{margin:4px 0;color:var(--cd-silver);font-size:13.5px;line-height:1.55}.rec small{color:var(--cd-muted);display:block;line-height:1.5}
+.light{background:var(--cd-ivory);color:var(--cd-midnight);border-radius:var(--cd-radius);padding:32px;margin-top:44px}.light h2{font-family:"Cormorant Garamond","Crimson Text",Georgia,serif;font-weight:500;font-size:34px;margin:6px 0}.light .label{margin-top:0}.light p{color:#3a4659;line-height:1.6}
+.wi{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}.wi label{font:10.5px "IBM Plex Mono","DejaVu Sans Mono",monospace;letter-spacing:.12em;color:var(--cd-muted);text-transform:uppercase;display:block}.wi input{width:100%;margin-top:6px;background:var(--cd-midnight);border:1px solid var(--cd-border);color:var(--cd-ivory);padding:9px;border-radius:10px}
+button.go{background:transparent;color:var(--cd-ivory);border:1px solid var(--cd-gold);border-radius:10px;padding:10px 20px;cursor:pointer;position:relative;overflow:hidden;background-image:linear-gradient(110deg,transparent 40%,#C8A96B44 50%,transparent 60%);background-size:250% 100%;background-position:120% 0;transition:background-position 700ms ease}button.go:hover{background-position:-20% 0}
+.note{color:var(--cd-muted);font-size:12px;margin-top:10px}footer{text-align:center;padding:90px 20px 50px;border-top:1px solid var(--cd-border);margin-top:70px}footer .big{font-family:"Cormorant Garamond","Crimson Text",Georgia,serif;font-size:clamp(40px,9vw,120px);letter-spacing:.18em;color:#d9e0e822}footer p{color:var(--cd-muted);font:11px "IBM Plex Mono","DejaVu Sans Mono",monospace;letter-spacing:.2em;text-transform:uppercase}
+#prog{position:fixed;left:0;top:0;height:2px;background:linear-gradient(90deg,var(--cd-blue),var(--cd-gold));width:0;z-index:9}
+@media(max-width:900px){.g4,.g3,.g2,.wi{grid-template-columns:1fr 1fr}main{padding:20px}h1{font-size:38px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body><div id="prog"></div>
+<header><div class="logo">Cloud <b>Dynasty</b></div><div class="tag">Operational Digital Twin · Synthetic data</div></header>
+<main>
+<div class="label">01 <span>The Entrance</span></div>
+<h1>Simulate the change <i>before</i> you make it.</h1>
+<p class="sub">An operational twin of a synthetic manufacturer built on ERPNext-shaped data. Pick a scenario to see before/after KPIs, failure propagation, bottlenecks and evidence-backed recommendations. Numbers are means of 40 Monte-Carlo runs (95% CI), not real company data.</p>
+<div class="label">02 <span>The Scenario</span></div><div class="tabs" id="tabs"></div><p class="sub" id="desc" style="margin-top:12px"></p>
+<div class="grid g4" style="margin-top:16px" id="kpis"></div>
+<div class="label">03 <span>The Trajectory</span></div>
+<div class="grid g2"><div class="card"><div class="tag">Finished-goods backlog (units)</div><div id="c1"></div></div><div class="card"><div class="tag">Steel housing on-hand (units)</div><div id="c2"></div></div></div>
+<div class="label">04 <span>The Demo · supplier lead time 5 → 12 days</span></div>
+<div class="grid g2"><div class="card"><div class="tag">On-time fill rate vs Apex lead time</div><div id="c3"></div></div><div class="card"><div class="tag">Failure propagation (days after change)</div><div id="c4"></div></div></div>
+<div class="label">05 <span>The Evidence</span></div>
+<div class="grid g2"><div class="card"><div class="tag" style="margin-bottom:14px">Recommendations</div><div id="recs"></div></div><div class="card"><div class="tag" style="margin-bottom:10px">Node criticality (revenue exposure)</div><div id="crit"></div></div></div>
+<div class="light" id="wi" style="display:none"><div class="label">Live · server mode <span>What-if</span></div><h2>Run your own what-if</h2>
+<div class="wi" style="margin-top:14px;color:#fff"><div><label style="color:#3a4659">API key</label><input id="k" type="password" style="background:#fff;color:#080F1D"></div><div><label style="color:#3a4659">Apex lead time (d)</label><input id="lt" type="number" value="12" style="background:#fff;color:#080F1D"></div><div><label style="color:#3a4659">Demand ×</label><input id="dm" type="number" step=".05" value="1" style="background:#fff;color:#080F1D"></div><div><label style="color:#3a4659">Safety-stock ×</label><input id="ss" type="number" step=".05" value="1" style="background:#fff;color:#080F1D"></div><div style="display:flex;align-items:end"><button class="go" id="run" style="color:#080F1D">Run simulation</button></div></div>
+<p class="note" id="wires" style="color:#3a4659"></p></div>
+</main>
+<footer><div class="big">CLOUD DYNASTY</div><p>Beyond Boundaries. Beyond Time.</p></footer>
+<script>
+const DATA=/*__DATA__*/null;
+const $=s=>document.querySelector(s),C={gold:"#C8A96B",blue:"#315D91",violet:"#6550A0",plat:"#AAB7C8",ivory:"#F4F3EF",muted:"#929CAB"};
+const fmt={fill_rate:v=>(v*100).toFixed(1)+"%",profit:v=>"$"+(v/1e6).toFixed(2)+"M",working_capital:v=>"$"+(v/1e3).toFixed(0)+"K",avg_backlog:v=>v.toFixed(0)+" u"};
+function line(el,series,opts={}){const W=560,H=240,p={l:44,r:12,t:12,b:28};let all=series.flatMap(s=>s.y);const mx=Math.max(...all)*1.05||1,mn=Math.min(0,...all);const n=series[0].y.length;
+ const X=i=>p.l+i*(W-p.l-p.r)/(n-1),Y=v=>H-p.b-(v-mn)*(H-p.t-p.b)/(mx-mn);let s=`<svg viewBox="0 0 ${W} ${H}" width="100%">`;
+ for(let k=0;k<=4;k++){const v=mn+(mx-mn)*k/4;s+=`<line class="gl" x1="${p.l}" x2="${W-p.r}" y1="${Y(v)}" y2="${Y(v)}"/><text x="${p.l-6}" y="${Y(v)+3}" text-anchor="end">${v>=1000?(v/1000).toFixed(1)+"k":v.toFixed(0)}</text>`}
+ (opts.xl||[]).forEach(([i,t])=>s+=`<text x="${X(i)}" y="${H-8}" text-anchor="middle">${t}</text>`);
+ series.forEach((q,j)=>{s+=`<path d="${q.y.map((v,i)=>(i?"L":"M")+X(i).toFixed(1)+","+Y(v).toFixed(1)).join("")}" fill="none" stroke="${q.c}" stroke-width="2"/>`;s+=`<text x="${p.l+8+j*130}" y="${p.t+6}" fill="${q.c}" style="fill:${q.c}">● ${q.n}</text>`});el.innerHTML=s+"</svg>"}
+function hbar(el,rows){let s=`<svg viewBox="0 0 560 ${rows.length*40+10}" width="100%">`;const mx=Math.max(...rows.map(r=>r[1]));rows.forEach((r,i)=>{const y=i*40+6;s+=`<text x="0" y="${y+14}">${r[0]}</text><rect x="250" y="${y}" width="${r[1]/mx*270}" height="16" rx="3" fill="${C.gold}"/><text x="${256+r[1]/mx*270}" y="${y+13}" style="fill:#F4F3EF">day ${r[1]}</text>`});el.innerHTML=s+"</svg>"}
+function render(id){const d=DATA.scenarios[id],b=DATA.scenarios.S0;$("#desc").textContent=d.description;
+ $("#kpis").innerHTML=["fill_rate","profit","working_capital","avg_backlog"].map(k=>{const v=d.stats[k].mean,v0=b.stats[k].mean,dd=v-v0,rel=v0?dd/v0:0;const lab={fill_rate:"On-time fill rate",profit:"Operating profit",working_capital:"Working capital",avg_backlog:"Avg backlog"}[k];const badUp=(k==="avg_backlog"||k==="working_capital");const bad=badUp?dd>0:dd<0;
+  return `<div class="card kpi"><div class="t">${lab}</div><div class="n">${fmt[k](v)}</div><div class="d ${id==="S0"?"":bad?"bad":"good"}">${id==="S0"?"baseline":k==="avg_backlog"?(dd>=0?"+":"")+dd.toFixed(0)+" units vs baseline ("+fmt[k](v0)+")":(rel>=0?"+":"")+(rel*100).toFixed(1)+"% vs baseline ("+fmt[k](v0)+")"}</div></div>`}).join("");
+ line($("#c1"),[{n:"Baseline",y:b.backlog,c:C.plat},{n:d.name,y:d.backlog,c:C.gold}],{xl:[[0,"0"],[20,"60"],[40,"120"],[59,"177"]]});
+ line($("#c2"),[{n:"Baseline",y:b.steel,c:C.plat},{n:d.name,y:d.steel,c:C.blue}],{xl:[[0,"0"],[20,"60"],[40,"120"],[59,"177"]]})}
+function init(){$("#tabs").innerHTML=Object.entries(DATA.scenarios).map(([k,v])=>`<button class="tab" data-k="${k}">${k} · ${v.name}</button>`).join("");
+ document.querySelectorAll(".tab").forEach(t=>t.onclick=()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.remove("on"));t.classList.add("on");render(t.dataset.k)});document.querySelector('.tab[data-k="S1"]').click();
+ line($("#c3"),[{n:"ERP plan not updated",y:DATA.sweep.map(r=>r.stale.fill*100),c:C.gold},{n:"Re-planned",y:DATA.sweep.map(r=>r.replan.fill*100),c:C.blue}],{xl:DATA.sweep.map((r,i)=>[i,r.lt+"d"])});
+ hbar($("#c4"),Object.entries(DATA.timeline).filter(([k,v])=>!k.startsWith("_")&&v!=null));
+ $("#recs").innerHTML=DATA.recs.map(r=>`<div class="rec"><h4>${r.title}</h4><p>${r.action}</p>${r.evidence.map(e=>`<small>· ${e}</small>`).join("")}<small style="color:#C8A96B">${r.impact} · confidence ${r.confidence}</small></div>`).join("");
+ $("#crit").innerHTML="<table><tr><th>Node</th><th>Type</th><th>Revenue exposed</th><th>Recovery</th></tr>"+DATA.crit.slice(0,10).map(c=>`<tr><td>${c.label}</td><td>${c.kind}</td><td>${(c.revenue_share_at_risk*100).toFixed(0)}%</td><td>${c.recovery_days?c.recovery_days+" d":"—"}</td></tr>`).join("")+"</table>"}
+addEventListener("scroll",()=>{$("#prog").style.width=(scrollY/(document.body.scrollHeight-innerHeight)*100)+"%"});
+if(DATA){init();if(location.protocol.startsWith("http")){$("#wi").style.display="block";$("#wires").textContent="Live what-if runs through POST /api/run (analyst role). Provide your API key."}}
+$("#run")&&($("#run").onclick=async()=>{const r=await fetch("/api/run",{method:"POST",headers:{"Content-Type":"application/json","X-API-Key":$("#k").value},body:JSON.stringify({runs:20,scenario:{name:"What-if",supplier_lt:{"SUP-APEX":+$("#lt").value},demand_mult:+$("#dm").value,ss_mult:+$("#ss").value}})});if(!r.ok){$("#wires").textContent="Error "+r.status;return}const j=await r.json();$("#wires").textContent=`Fill ${(j.summary.fill_rate.mean*100).toFixed(1)}% (baseline ${(j.baseline.fill_rate.mean*100).toFixed(1)}%), profit $${(j.summary.profit.mean/1e6).toFixed(2)}M, working capital $${(j.summary.working_capital.mean/1e3).toFixed(0)}K — paired p(fill)=${j.comparison.fill_rate.p_t.toExponential(1)}`})
+</script></body></html>

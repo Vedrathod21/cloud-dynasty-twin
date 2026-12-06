@@ -1,0 +1,16 @@
+services:
+  twin-api:
+    build: {context: .., dockerfile: deploy/Dockerfile}
+    environment:
+      TWIN_API_KEYS: ${TWIN_API_KEYS}         # "key1:viewer,key2:analyst,key3:admin"  (set in .env, never commit)
+      TWIN_DB: /data/twin.db
+    volumes: ["twin-data:/data"]
+    ports: ["127.0.0.1:8080:8080"]
+    restart: unless-stopped
+  twin-worker:
+    build: {context: .., dockerfile: deploy/Dockerfile}
+    command: ["python","run_all.py"]            # nightly batch; schedule with cron / Azure Container Apps job
+    environment: {ERPNEXT_URL: ${ERPNEXT_URL:-}, ERPNEXT_KEY: ${ERPNEXT_KEY:-}, ERPNEXT_SECRET: ${ERPNEXT_SECRET:-}}
+    volumes: ["twin-data:/data"]
+    profiles: ["batch"]
+volumes: {twin-data: {}}
