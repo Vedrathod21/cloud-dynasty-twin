@@ -21,7 +21,11 @@ const EnvSchema = z.object({
 export type AppConfig = z.infer<typeof EnvSchema>;
 
 export function loadConfig(env: NodeJS.ProcessEnv = process.env): AppConfig {
-  const parsed = EnvSchema.safeParse(env);
+  const effectiveEnv: NodeJS.ProcessEnv = { ...env };
+  if (!effectiveEnv.TWIN_DB && (effectiveEnv.VERCEL === "1" || effectiveEnv.VERCEL === "true")) {
+    effectiveEnv.TWIN_DB = "/tmp/cloud-dynasty-twin.db";
+  }
+  const parsed = EnvSchema.safeParse(effectiveEnv);
   if (!parsed.success) {
     const issues = parsed.error.issues
       .map((i) => `${i.path.join(".")}: ${i.message}`)

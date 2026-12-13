@@ -81,6 +81,20 @@ export class JobManager {
       this.pump();
     };
 
+    // Serverless environments (e.g. Vercel) freeze execution after HTTP response; complete inline.
+    if (process.env.VERCEL === "1" || process.env.VERCEL === "true") {
+      try {
+        const res = executeTwinJob(item.task);
+        finish(true, res);
+      } catch (inlineErr) {
+        finish(
+          false,
+          inlineErr instanceof Error ? inlineErr.message : String(inlineErr)
+        );
+      }
+      return;
+    }
+
     try {
       const worker = new Worker(workerUrl, {
         workerData: item.task,

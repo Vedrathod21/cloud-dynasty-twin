@@ -1,4 +1,5 @@
 import fs from "node:fs";
+import os from "node:os";
 import path from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import { TwinGraph } from "./graph.js";
@@ -262,12 +263,15 @@ function resolveDbPath(dbPath: string): string {
   const cwd = path.resolve(process.cwd());
   const resolved = path.resolve(cwd, dbPath);
   const dataRoot = path.resolve("/data");
+  const tmpRoot = path.resolve(os.tmpdir());
   const insideCwd =
     resolved === cwd || resolved.startsWith(cwd + path.sep);
   const insideData =
     resolved === dataRoot || resolved.startsWith(dataRoot + path.sep);
-  if (!insideCwd && !insideData) {
-    throw new Error("Database path must remain inside workspace or /data directory");
+  const insideTmp =
+    resolved === tmpRoot || resolved.startsWith(tmpRoot + path.sep);
+  if (!insideCwd && !insideData && !insideTmp) {
+    throw new Error("Database path must remain inside workspace, /data, or temp directory");
   }
   fs.mkdirSync(path.dirname(resolved), { recursive: true });
   return resolved;
