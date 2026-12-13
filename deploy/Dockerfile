@@ -5,6 +5,7 @@ RUN if [ -f package-lock.json ]; then npm ci; else npm install; fi
 COPY tsconfig.json tsconfig.client.json vite.config.ts index.html server.ts ./
 COPY src ./src
 COPY client ./client
+COPY api ./api
 RUN npm run build
 
 FROM node:22-slim
