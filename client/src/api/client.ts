@@ -539,13 +539,14 @@ export class TwinApiClient {
   private async request<T>(
     path: string,
     init: RequestInit = {},
-    retried = false
+    retryCount = 0
   ): Promise<T> {
     const headers: Record<string, string> = {
       ...(init.headers as Record<string, string> | undefined),
     };
     if (this.currentKey) {
       headers["Authorization"] = `Bearer ${this.currentKey}`;
+      headers["X-API-Key"] = this.currentKey;
     }
     if (init.body && !headers["Content-Type"]) {
       headers["Content-Type"] = "application/json";
@@ -556,9 +557,9 @@ export class TwinApiClient {
       headers,
     });
 
-    if (res.status === 401 && this.isGuest && !retried) {
+    if (res.status === 401 && this.isGuest && retryCount < 2) {
       await this.refreshGuestToken();
-      return this.request<T>(path, init, true);
+      return this.request<T>(path, init, retryCount + 1);
     }
 
     const contentType = res.headers.get("content-type") ?? "";

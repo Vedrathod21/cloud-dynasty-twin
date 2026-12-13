@@ -53,12 +53,26 @@ export class AuthService {
     sessionSecret = process.env.SESSION_SECRET
   ) {
     this.envKeys = parseEnvKeys(envKeysRaw);
-    const rawSecret =
-      sessionSecret && sessionSecret.length >= 16
-        ? sessionSecret
-        : this.db.getOrCreateSetting("guest_signing_secret", () =>
-            crypto.randomBytes(32).toString("hex")
-          );
+    const isVercel = process.env.VERCEL === "1" || process.env.VERCEL === "true";
+    let rawSecret: string;
+    if (sessionSecret && sessionSecret.length >= 16) {
+      rawSecret = sessionSecret;
+    } else if (isVercel) {
+      const vercelScope = [
+        process.env.VERCEL_PROJECT_ID,
+        process.env.VERCEL_URL,
+        process.env.VERCEL_GIT_COMMIT_SHA,
+        process.env.VERCEL_DEPLOYMENT_ID,
+        envKeysRaw,
+      ]
+        .filter(Boolean)
+        .join("|");
+      rawSecret = `cd-vercel-guest:${vercelScope || "default"}`;
+    } else {
+      rawSecret = this.db.getOrCreateSetting("guest_signing_secret", () =>
+        crypto.randomBytes(32).toString("hex")
+      );
+    }
     this.guestSigningKey = crypto
       .createHash("sha256")
       .update(rawSecret, "utf8")
