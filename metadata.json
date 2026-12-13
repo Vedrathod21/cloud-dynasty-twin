@@ -1,0 +1,6 @@
+{
+  "name": "Cloud Dynasty",
+  "description": "Enterprise Operational Digital Twin — simulates supplier, inventory, production, workforce, and finance dynamics before operational changes are implemented.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

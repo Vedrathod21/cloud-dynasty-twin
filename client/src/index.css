@@ -1,0 +1,154 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  /* Core Celestial Sovereignty Tokens */
+  --cd-black: #030509;
+  --cd-midnight: #080F1D;
+  --cd-surface: #101827;
+
+  /* Typography & Realms */
+  --cd-ivory: #F4F3EF;
+  --cd-muted: #929CAB;
+  --cd-silver: #D9E0E8;
+
+  /* Accents */
+  --cd-platinum: #AAB7C8;
+  --cd-gold: #C8A96B;
+  --cd-blue: #315D91;
+  --cd-violet: #6550A0;
+
+  /* Borders */
+  --cd-border: #252F3D;
+
+  /* Fonts */
+  --cd-heading: "Cormorant Garamond", Georgia, serif;
+  --cd-display: "Cormorant Garamond", Georgia, serif;
+  --cd-body: "Manrope", system-ui, -apple-system, sans-serif;
+  --cd-label: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Layout */
+  --cd-radius: 14px;
+  --cd-section-space: 120px;
+  --cd-container: 1440px;
+
+  /* Effects */
+  --cd-transition: 400ms cubic-bezier(0.16, 1, 0.3, 1);
+  --cd-shadow: 0 20px 60px #00000055;
+}
+
+@theme {
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Manrope", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--cd-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--cd-heading);
+    text-wrap: balance;
+  }
+
+  h4 {
+    font-family: var(--cd-body);
+  }
+}
+
+.font-dynasty {
+  font-family: var(--cd-heading);
+}
+
+.num {
+  font-family: var(--cd-label);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle celestial atmospheric depth */
+.cd-cosmos-canvas {
+  background-color: var(--cd-ivory);
+  background-image: radial-gradient(
+    ellipse 85% 45% at 50% 0%,
+    rgba(49, 93, 145, 0.08),
+    transparent 70%
+  );
+}
+
+.dark .cd-cosmos-canvas {
+  background-color: var(--cd-black);
+  background-image:
+    radial-gradient(ellipse 80% 48% at 50% -6%, rgba(49, 93, 145, 0.22), transparent 68%),
+    radial-gradient(ellipse 46% 34% at 85% 18%, rgba(101, 80, 160, 0.11), transparent 65%),
+    linear-gradient(180deg, #030509 0%, #080F1D 52%, #030509 100%);
+}
+
+/* Midnight Glass surface */
+.cd-glass {
+  border-radius: var(--cd-radius);
+  transition: border-color var(--cd-transition), transform var(--cd-transition);
+}
+
+/* Metallic outline sheen button */
+.cd-btn-outline {
+  position: relative;
+  overflow: hidden;
+  border-radius: 11px;
+  transition: border-color 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.cd-btn-outline::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    transparent 20%,
+    rgba(217, 224, 232, 0.16) 50%,
+    transparent 80%
+  );
+  transform: translateX(-110%);
+  transition: transform 500ms cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+.cd-btn-outline:hover::after {
+  transform: translateX(110%);
+}
+
+/* Slow orbital rotation for emblem */
+@keyframes cd-orbit-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.cd-orbit-ring {
+  transform-origin: center;
+  animation: cd-orbit-slow 48s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
