@@ -1,9 +1,10 @@
 FROM node:22-slim AS builder
 WORKDIR /app
 COPY package.json package-lock.json* ./
-RUN npm ci
-COPY tsconfig.json server.ts ./
+RUN if [ -f package-lock.json ]; then npm ci; else npm install; fi
+COPY tsconfig.json tsconfig.client.json vite.config.ts index.html server.ts ./
 COPY src ./src
+COPY client ./client
 RUN npm run build
 
 FROM node:22-slim
@@ -12,9 +13,8 @@ ENV PORT=3000
 ENV HOST=0.0.0.0
 WORKDIR /app
 COPY package.json package-lock.json* ./
-RUN npm ci --omit=dev
+RUN if [ -f package-lock.json ]; then npm ci --omit=dev; else npm install --omit=dev; fi && npm cache clean --force
 COPY --from=builder /app/dist ./dist
-COPY dashboard ./dashboard
 RUN mkdir -p /app/data && chown -R node:node /app
 USER node
 EXPOSE 3000

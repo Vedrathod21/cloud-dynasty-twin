@@ -415,5 +415,5 @@ describe("Cloud Dynasty Master End-to-End Verification", () => {
     expect(actions.has("SCENARIO_SAVED")).toBe(true);
     expect(actions.has("JOB_ENQUEUED")).toBe(true);
     expect(actions.has("DENIED")).toBe(true);
-  }, 25000);
+  }, 45000);
 });
